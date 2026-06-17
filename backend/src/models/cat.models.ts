@@ -1,43 +1,43 @@
 import mongoose from "mongoose";
 
 let catSchema = new mongoose.Schema({
-  name:{
+  name: {
     type: String,
     required: true
   },
-  breed:{
+  breed: {
     type: String,
     required: true
   },
-  description:{
+  description: {
     type: String,
     required: true
   },
-  kiddFrendly:{
+  kidsFriendly: {
     type: Boolean,
     required: true
   },
-  apparmentFrendly:{
+  apartmentFriendly: {
     type: Boolean,
     required: true
   },
-  image:{
+  image: {
     type: String,
     required: true
   },
-  lifeSpan:{
+  lifeSpan: {
     type: Number,
     default: 1,
   },
-  energyLevel:{
+  energyLevel: {
     type: Number,
     required: true
   },
-  color:{
+  color: {
     type: String,
     required: true
   }
-},{
+}, {
   timestamps: true
 });
 

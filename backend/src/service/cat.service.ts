@@ -28,13 +28,13 @@ export const searchCatServices = async (query: string) => {
 
 //recmmed cats
 export const recommendCatServices = async (
-  kidsFriendly: boolean, 
-  aparmentFriendly: boolean, 
+  kidsFriendly: boolean,
+  aparmentFriendly: boolean,
   query: string) => {
-    return await CatModel.find({
-      $and: [
-        { kidsFriendly: kidsFriendly },
-        { aparmentFriendly: aparmentFriendly }
-      ],
-    });
+  return await CatModel.find({
+    $and: [
+      { kidsFriendly: kidsFriendly },
+      { apartmentFriendly: aparmentFriendly }
+    ],
+  });
 }

@@ -13,7 +13,7 @@ interface AIRecommendModalProps {
 const AIRecommendModal: React.FC<AIRecommendModalProps> = ({ isOpen, onClose, onRecommend }) => {
     const [prefs, setPrefs] = useState({
         kidsFriendly: false,
-        aparmentFriendly: false
+        apartmentFriendly: false
     });
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
@@ -25,7 +25,7 @@ const AIRecommendModal: React.FC<AIRecommendModalProps> = ({ isOpen, onClose, on
 
         try {
             const response = await getAIRecommendation(prefs);
-            if (response.success) {
+            if (response.success && Array.isArray(response.data)) {
                 onRecommend(response.data);
                 onClose();
             } else {
@@ -81,7 +81,6 @@ const AIRecommendModal: React.FC<AIRecommendModalProps> = ({ isOpen, onClose, on
                                     type="checkbox"
                                     checked={prefs.kidsFriendly}
                                     onChange={(e) => setPrefs(p => ({ ...p, kidsFriendly: e.target.checked }))}
-                                    style={{ width: '20px', height: '20px' }}
                                 />
                                 <div>
                                     <span style={{ display: 'block', fontWeight: 600 }}>Kid Friendly</span>
@@ -92,9 +91,8 @@ const AIRecommendModal: React.FC<AIRecommendModalProps> = ({ isOpen, onClose, on
                             <label style={{ display: 'flex', alignItems: 'center', gap: '1rem', cursor: 'pointer' }}>
                                 <input
                                     type="checkbox"
-                                    checked={prefs.aparmentFriendly}
-                                    onChange={(e) => setPrefs(p => ({ ...p, aparmentFriendly: e.target.checked }))}
-                                    style={{ width: '20px', height: '20px' }}
+                                    checked={prefs.apartmentFriendly}
+                                    onChange={(e) => setPrefs(p => ({ ...p, apartmentFriendly: e.target.checked }))}
                                 />
                                 <div>
                                     <span style={{ display: 'block', fontWeight: 600 }}>Apartment Friendly</span>

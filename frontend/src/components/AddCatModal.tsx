@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Upload, Save, Loader2 } from 'lucide-react';
+import { X, Save, Loader2 } from 'lucide-react';
 import { createCat, type Cat } from '../services/cat.service';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -14,8 +14,8 @@ const AddCatModal: React.FC<AddCatModalProps> = ({ isOpen, onClose, onSuccess })
         name: '',
         breed: '',
         description: '',
-        kiddFrendly: false,
-        apparmentFrendly: false,
+        kidsFriendly: false,
+        apartmentFriendly: false,
         image: '',
         lifeSpan: 1,
         energyLevel: 3,
@@ -122,11 +122,11 @@ const AddCatModal: React.FC<AddCatModalProps> = ({ isOpen, onClose, onSuccess })
 
                         <div style={{ display: 'flex', gap: '2rem', padding: '0.5rem' }}>
                             <label style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', cursor: 'pointer' }}>
-                                <input type="checkbox" name="kiddFrendly" checked={formData.kiddFrendly} onChange={handleChange} />
+                                <input type="checkbox" name="kidsFriendly" checked={formData.kidsFriendly} onChange={handleChange} />
                                 <span>Kid Friendly</span>
                             </label>
                             <label style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', cursor: 'pointer' }}>
-                                <input type="checkbox" name="apparmentFrendly" checked={formData.apparmentFrendly} onChange={handleChange} />
+                                <input type="checkbox" name="apartmentFriendly" checked={formData.apartmentFriendly} onChange={handleChange} />
                                 <span>Apartment Friendly</span>
                             </label>
                         </div>

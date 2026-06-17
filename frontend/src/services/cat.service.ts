@@ -5,8 +5,8 @@ export interface Cat {
     name: string;
     breed: string;
     description: string;
-    kiddFrendly: boolean;
-    apparmentFrendly: boolean;
+    kidsFriendly: boolean;
+    apartmentFriendly: boolean;
     image: string;
     lifeSpan: number;
     energyLevel: number;
@@ -35,7 +35,7 @@ export const searchCats = async (query: string) => {
     return response.data;
 };
 
-export const recommendCats = async (kidsFriendly: boolean, aparmentFriendly: boolean) => {
-    const response = await API.post("/cat/recommend", { kidsFriendly, aparmentFriendly });
+export const recommendCats = async (kidsFriendly: boolean, apartmentFriendly: boolean) => {
+    const response = await API.post("/cat/recommend", { kidsFriendly, apartmentFriendly });
     return response.data;
 };

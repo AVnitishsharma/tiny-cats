@@ -33,6 +33,6 @@ export const aiRecommendService = async (kidsFriendly: boolean, aparmentFriendly
 
   const apiResonse = await generateAiResponse(prompt);
 
-  return apiResonse;
+  return matchCatsFromDB;
 
 }

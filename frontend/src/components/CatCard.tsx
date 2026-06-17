@@ -26,8 +26,8 @@ const CatCard: React.FC<CatCardProps> = ({ cat }) => {
                     }}
                 />
                 <div style={{ position: 'absolute', top: '1rem', right: '1rem', display: 'flex', gap: '0.5rem' }}>
-                    {cat.kiddFrendly && <div style={{ background: 'rgba(20, 184, 166, 0.9)', padding: '0.25rem', borderRadius: '50%', color: 'white' }} title="Kid Friendly"><Baby size={16} /></div>}
-                    {cat.apparmentFrendly && <div style={{ background: 'rgba(99, 102, 241, 0.9)', padding: '0.25rem', borderRadius: '50%', color: 'white' }} title="Apartment Friendly"><Home size={16} /></div>}
+                    {cat.kidsFriendly && <div style={{ background: 'rgba(20, 184, 166, 0.9)', padding: '0.25rem', borderRadius: '50%', color: 'white' }} title="Kid Friendly"><Baby size={16} /></div>}
+                    {cat.apartmentFriendly && <div style={{ background: 'rgba(99, 102, 241, 0.9)', padding: '0.25rem', borderRadius: '50%', color: 'white' }} title="Apartment Friendly"><Home size={16} /></div>}
                 </div>
             </div>
 
